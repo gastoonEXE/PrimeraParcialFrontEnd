@@ -1,0 +1,41 @@
+<h1>Jaulas</h1>
+
+<div class="toolbar">
+  <input placeholder="Filtrar por nombre..." [(ngModel)]="filtro" />
+  <button (click)="nuevo()">Nueva</button>
+  <button (click)="reset()">Reset</button>
+</div>
+
+<div *ngIf="editId !== null" class="editor">
+  <input placeholder="Nombre de la jaula" [(ngModel)]="nombre" />
+  <button (click)="guardar()">Guardar</button>
+  <button (click)="cancelar()">Cancelar</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Nombre</th>
+      <th>En uso</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let j of filtrados">
+      <td>{{ j.idJaula }}</td>
+      <td>{{ j.nombre }}</td>
+      <td>
+        <span [style.color]="j.enUso === 'S' ? 'crimson' : 'green'">
+          {{ j.enUso === 'S' ? 'Ocupada' : 'Libre' }}
+        </span>
+      </td>
+      <td class="actions">
+        <button (click)="editar(j)">Editar</button>
+        <button (click)="borrar(j)">Borrar</button>
+        <button *ngIf="j.enUso==='N'" (click)="marcarUso(j, 'S')">Marcar Ocupada</button>
+        <button *ngIf="j.enUso==='S'" (click)="marcarUso(j, 'N')">Marcar Libre</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,100 @@
+<h1>Turnos</h1>
+
+<div class="filtro-fecha">
+  <label>Fecha:
+    <input type="date" [(ngModel)]="fechaFiltro" (change)="aplicarFiltroFecha()">
+  </label>
+  <button (click)="nuevo()">Nuevo</button>
+</div>
+
+<div *ngIf="editId !== null" class="editor">
+  <div class="row">
+    <label>Fecha:
+      <input type="date" [(ngModel)]="fecha">
+    </label>
+
+    <label>Desde:
+      <select [(ngModel)]="horaIni">
+        <option *ngFor="let h of HORAS" [value]="h">{{ h }}</option>
+      </select>
+    </label>
+
+    <label>Hasta:
+      <select [(ngModel)]="horaFin">
+        <option *ngFor="let h of HORAS" [value]="h">{{ h }}</option>
+      </select>
+    </label>
+
+    <label>Proveedor:
+      <select [(ngModel)]="idProveedor">
+        <option [ngValue]="null">-- Seleccionar --</option>
+        <option *ngFor="let p of proveedores" [ngValue]="p.idProveedor">{{ p.nombre }}</option>
+      </select>
+    </label>
+  </div>
+
+  <h3>Productos</h3>
+  <div class="detalles">
+    <div class="detalle" *ngFor="let d of detalles; let i = index">
+      <select [(ngModel)]="d.idProducto">
+        <option [ngValue]="null">Producto...</option>
+        <option *ngFor="let pr of productos" [ngValue]="pr.idProducto">{{ pr.nombre }}</option>
+      </select>
+      <input type="number" min="1" placeholder="Cantidad" [(ngModel)]="d.cantidad">
+      <button (click)="rmDetalle(i)">Quitar</button>
+    </div>
+  </div>
+  <button (click)="addDetalle()">+ Agregar producto</button>
+
+  <div class="acciones">
+    <button (click)="guardar()">Guardar</button>
+    <button (click)="cancelar()">Cancelar</button>
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Fecha</th>
+      <th>Inicio Agendamiento</th>
+      <th>Fin Agendamiento</th>
+      <th>Proveedor</th>
+      <th>Jaula</th>
+      <th>Inicio Recepción</th>
+      <th>Fin Recepción</th>
+      <th>Prod./Cant.</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let t of items">
+      <td>{{ t.idTurno }}</td>
+      <td>{{ t.fecha }}</td>
+      <td>{{ t.horaInicioAgendamiento }}</td>
+      <td>{{ t.horaFinAgendamiento }}</td>
+      <td>{{ nombreProveedor(t.idProveedor) }}</td>
+      <td>{{ nombreJaula(t.idJaula) }}</td>
+      <td>
+        <span *ngIf="t.horaInicioRecepcion; else sinIni">{{ t.horaInicioRecepcion }}</span>
+        <ng-template #sinIni>—</ng-template>
+      </td>
+      <td>
+        <span *ngIf="t.horaFinRecepcion; else sinFin">{{ t.horaFinRecepcion }}</span>
+        <ng-template #sinFin>—</ng-template>
+      </td>
+      <td>
+        <ng-container *ngIf="t.detalles.length; else sinDet">
+          <div *ngFor="let d of t.detalles">
+            {{ nombreProducto(d.idProducto) }} ({{ d.cantidad }})
+          </div>
+        </ng-container>
+        <ng-template #sinDet>-</ng-template>
+      </td>
+      <td class="actions">
+        <button (click)="editar(t)">Editar</button>
+        <button (click)="borrar(t)">Borrar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

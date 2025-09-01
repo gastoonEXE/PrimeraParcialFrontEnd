@@ -1,0 +1,104 @@
+<h1>Ejecución de Recepción</h1>
+
+<div class="filtro">
+  <label>Fecha:
+    <input type="date" [(ngModel)]="fecha" (change)="aplicarFiltro()">
+  </label>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Inicio Agendamiento</th>
+      <th>Fin Agendamiento</th>
+      <th>Proveedor</th>
+      <th>Estado</th>
+      <th>Jaula</th>
+      <th>Inicio Recepción</th>
+      <th>Fin Recepción</th>
+      <th>Acción</th>
+      <th>Detalles</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let t of items">
+      <!-- Orden por inicio agendamiento ya está aplicado en TS -->
+      <td>{{ t.horaInicioAgendamiento }}</td>
+      <td>{{ t.horaFinAgendamiento }}</td>
+      <td>{{ nombreProveedor(t.idProveedor) }}</td>
+
+      <td>
+        <span
+          [class.badge]="true"
+          [class.badge-pendiente]="estado(t)==='Pendiente'"
+          [class.badge-curso]="estado(t)==='En recepción'"
+          [class.badge-ok]="estado(t)==='Completado'">
+          {{ estado(t) }}
+        </span>
+      </td>
+
+      <td>
+        <ng-container *ngIf="t.idJaula; else elegirJaula">
+          {{ nombreJaula(t.idJaula) }}
+        </ng-container>
+        <ng-template #elegirJaula>
+          <select [(ngModel)]="seleccion[t.idTurno]">
+            <option [ngValue]="null">-- libre --</option>
+            <option *ngFor="let j of libres()" [ngValue]="j.idJaula">
+              {{ j.nombre }}
+            </option>
+          </select>
+        </ng-template>
+      </td>
+
+      <td>
+        <span *ngIf="t.horaInicioRecepcion; else sinIni">{{ t.horaInicioRecepcion }}</span>
+        <ng-template #sinIni>—</ng-template>
+      </td>
+
+      <td>
+        <span *ngIf="t.horaFinRecepcion; else sinFin">{{ t.horaFinRecepcion }}</span>
+        <ng-template #sinFin>—</ng-template>
+      </td>
+
+      <td class="acciones">
+        <button *ngIf="!t.horaInicioRecepcion" (click)="iniciarConSeleccion(t)">
+          Iniciar
+        </button>
+        <button *ngIf="t.horaInicioRecepcion && !t.horaFinRecepcion" (click)="finalizar(t)">
+          Finalizar
+        </button>
+        <span *ngIf="t.horaFinRecepcion">—</span>
+      </td>
+
+      <td>
+        <button (click)="verDetalles(t)">Ver</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Modal Detalles -->
+<div class="modal-backdrop" *ngIf="modalAbierto" (click)="cerrarDetalles()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <header class="modal-header">
+      <h3>{{ modalTitulo }}</h3>
+      <button class="close" (click)="cerrarDetalles()">×</button>
+    </header>
+    <div class="modal-body">
+      <ng-container *ngIf="detallesSeleccionados.length; else sinProductos">
+        <ul class="lista-detalles">
+          <li *ngFor="let d of detallesSeleccionados">
+            {{ nombreProducto(d.idProducto) }} — Cantidad: <b>{{ d.cantidad }}</b>
+          </li>
+        </ul>
+      </ng-container>
+      <ng-template #sinProductos>
+        <p>No hay productos cargados para este turno.</p>
+      </ng-template>
+    </div>
+    <footer class="modal-footer">
+      <button (click)="cerrarDetalles()">Cerrar</button>
+    </footer>
+  </div>
+</div>

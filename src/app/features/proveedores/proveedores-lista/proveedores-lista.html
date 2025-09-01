@@ -1,0 +1,22 @@
+<h2>Proveedores</h2>
+
+<div class="toolbar">
+  <input [(ngModel)]="q" placeholder="Filtrar por nombre" />
+  <input [(ngModel)]="nuevo" placeholder="Nuevo proveedor" />
+  <button (click)="agregar()">Agregar</button>
+  <button class="sec" (click)="reset()">Reset datos</button>
+</div>
+
+<table class="grid">
+  <thead>
+    <tr><th>ID</th><th>Nombre</th><th>Acciones</th></tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of filtrados">
+      <td>{{p.idProveedor}}</td>
+      <td><input [(ngModel)]="p.nombre" (blur)="guardar(p)" /></td>
+      <td><button class="danger" (click)="borrar(p.idProveedor)">Borrar</button></td>
+    </tr>
+  </tbody>
+</table>
+

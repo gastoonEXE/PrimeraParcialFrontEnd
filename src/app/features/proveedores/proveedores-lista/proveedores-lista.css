@@ -1,0 +1,40 @@
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+input {
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+.sec {
+  background: #f7f7f7;
+}
+.danger {
+  background: #ffe8e8;
+  border-color: #f2c2c2;
+}
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid #eee;
+  padding: 8px;
+}
+th {
+  background: #fafafa;
+  text-align: left;
+}
+td input {
+  width: 100%;
+  box-sizing: border-box;
+}

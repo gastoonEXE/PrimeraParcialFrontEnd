@@ -1,0 +1,15 @@
+<!--Estructura principal del sistema en donde se muestra el encabezado con navegación y el contenido de cada pantalla-->
+<header style="padding:10px;border-bottom:1px solid #eee;margin-bottom:12px;">
+  <a routerLink="/" routerLinkActive="active" style="margin-right:12px;">Inicio</a> <!-- El link “Inicio” vuelve a la portada -->
+  <!-- Los demás llevan a: Proveedores, Productos, Jaulas, Turnos y Recepción. -->
+  <a routerLink="/proveedores" routerLinkActive="active" style="margin-right:12px;">Proveedores</a>
+  <a routerLink="/productos" routerLinkActive="active" style="margin-right:12px;">Productos</a>
+  <a routerLink="/jaulas" routerLinkActive="active" style="margin-right:12px;">Jaulas</a>
+  <a routerLink="/turnos" routerLinkActive="active" style="margin-right:12px;">Turnos</a>
+  <a routerLink="/recepcion" routerLinkActive="active">Ejecución</a>
+
+</header>
+
+<!-- Contenido de la pantalla actual-->
+<router-outlet></router-outlet>
+

@@ -1,0 +1,5 @@
+.toolbar { display: flex; gap: 8px; margin: 8px 0; }
+.editor { display: flex; gap: 8px; margin: 8px 0; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { border: 1px solid #ddd; padding: 6px 8px; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }

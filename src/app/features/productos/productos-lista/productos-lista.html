@@ -1,0 +1,33 @@
+<h1>Productos</h1>
+
+<div class="toolbar">
+  <input placeholder="Filtrar por nombre..." [(ngModel)]="filtro" />
+  <button (click)="nuevo()">Nuevo</button>
+  <button (click)="reset()">Reset</button>
+</div>
+
+<div *ngIf="editId !== null" class="editor">
+  <input placeholder="Nombre del producto" [(ngModel)]="nombre" />
+  <button (click)="guardar()">Guardar</button>
+  <button (click)="cancelar()">Cancelar</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Nombre</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of filtrados">
+      <td>{{ p.idProducto }}</td>
+      <td>{{ p.nombre }}</td>
+      <td class="actions">
+        <button (click)="editar(p)">Editar</button>
+        <button (click)="borrar(p)">Borrar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

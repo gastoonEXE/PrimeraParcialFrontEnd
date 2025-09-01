@@ -1,0 +1,27 @@
+.filtro { margin: 8px 0; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { border: 1px solid #ddd; padding: 6px 8px; vertical-align: top; }
+.acciones { display: flex; gap: 8px; }
+
+/* badges de estado */
+.badge { padding: 2px 8px; border-radius: 12px; font-size: 12px; }
+.badge-pendiente { background: #fff4e5; border: 1px solid #f7c873; color: #8a5a00; }
+.badge-curso { background: #eaf5ff; border: 1px solid #8ac1ff; color: #0b4a86; }
+.badge-ok { background: #e9f9ee; border: 1px solid #8fd2a6; color: #135f2d; }
+
+/* modal */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.35);
+  display: grid; place-items: center;
+  z-index: 1000;
+}
+.modal {
+  width: min(520px, 92vw);
+  background: #fff; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.modal-header, .modal-footer { padding: 10px 14px; background: #f7f7f7; display: flex; align-items: center; justify-content: space-between; }
+.modal-body { padding: 14px; }
+.close { font-size: 20px; line-height: 1; padding: 0 8px; }
+.lista-detalles { margin: 0; padding-left: 18px; }
